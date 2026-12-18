@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go 面试核心 · 动画讲解</title>
+<style>
+  :root { --bg: #F6F9FA; --surface: #FFFFFF; --ink: #16242B; --ink2: #3A4A52; --muted: #64747C; --border: #D5DEE2; --brand: #007D9C; --soft: #E8F6FA; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 34px; line-height: 1.3; margin: 0 0 8px; }
+  .lead { color: var(--ink2); margin: 0 0 32px; max-width: 46em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 16px 20px; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+  .meta { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+  .tag { font-size: 13px; font-weight: 600; color: var(--brand); background: var(--soft); border-radius: 999px; padding: 2px 12px; }
+  .dur { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  h2 { font-size: 20px; line-height: 1.4; margin: 10px 0 4px; }
+  .card p { margin: 0; color: var(--ink2); font-size: 15px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Go 面试核心 · 动画讲解</h1>
+  <p class="lead">32 集，覆盖复习资料第 2–10 章；前 26 集每集一分钟左右，第 27–29 集是快问快答，每集约三分钟。片头是用 Seedance 生成的比喻画面，主体是随旁白逐步展开的图解，旁白由 Seed TTS 合成。<a href="../go-interview-guide/go-interview-guide.html">配套文字版</a>。</p>
+  <div class="grid">
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep01.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 1 讲</span><span class="dur">0:56</span></div>
+      <h2>切片：三个字段和 append</h2>
+      <p>切片头只有三个字段；append 容量不够时会换数组；子切片共享底层数组，会互相覆盖。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep02.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 2 讲</span><span class="dur">0:45</span></div>
+      <h2>值传递：Go 只有一种传递方式</h2>
+      <p>Go 只有值传递；能不能改到原数据，看的是值里有没有地址。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep03.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 3 讲</span><span class="dur">0:49</span></div>
+      <h2>map：无序、并发与 key</h2>
+      <p>遍历无序；并发读写会直接崩溃；key 必须可比较。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep04.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 4 讲</span><span class="dur">0:59</span></div>
+      <h2>goroutine 与 GMP 调度</h2>
+      <p>G 是任务，M 是线程，P 是工位；并行度由工位的个数决定。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep05.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 5 讲</span><span class="dur">0:48</span></div>
+      <h2>channel：同步交接与关闭</h2>
+      <p>谁发送谁关闭；关闭后只读不写；无缓冲的收发是一次握手。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep06.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 6 讲</span><span class="dur">0:54</span></div>
+      <h2>GC：三色标记与写屏障</h2>
+      <p>三色标记加写屏障；一个回收周期只有两次很短的暂停。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep07.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 7 讲</span><span class="dur">0:57</span></div>
+      <h2>字符串、byte 与 rune</h2>
+      <p>len 是字节数，range 是字符，拼接用 strings.Builder。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep08.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 8 讲</span><span class="dur">1:01</span></div>
+      <h2>结构体：内存对齐与嵌入</h2>
+      <p>字段顺序影响大小；嵌入是组合；tag 不影响内存布局。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep09.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 9 讲</span><span class="dur">1:04</span></div>
+      <h2>new、make 与逃逸分析</h2>
+      <p>new 返回指针，make 返回值；逃逸只影响性能。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep10.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 10 讲</span><span class="dur">0:58</span></div>
+      <h2>闭包与 defer</h2>
+      <p>闭包捕获变量本身；defer 后进先出，参数在注册时求值。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep11.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 11 讲</span><span class="dur">0:54</span></div>
+      <h2>panic、recover 与包初始化</h2>
+      <p>recover 只在 defer 里直接调用才有效，只管本 goroutine；初始化先变量，后 init。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep12.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 12 讲</span><span class="dur">0:57</span></div>
+      <h2>接口与错误处理</h2>
+      <p>接口等于动态类型加动态值；错误用 %w 包装，用 Is 和 As 判断。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep13.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 13 讲</span><span class="dur">0:60</span></div>
+      <h2>泛型与控制流</h2>
+      <p>约束决定类型参数能做什么；range 只求值一次。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep14.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 14 讲</span><span class="dur">1:06</span></div>
+      <h2>sync 包与 atomic</h2>
+      <p>锁不可重入，也不能复制；原子操作只管单个变量。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep15.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 15 讲</span><span class="dur">0:59</span></div>
+      <h2>数据竞争、死锁与泄漏</h2>
+      <p>可见性靠同步点；死锁和泄漏都从 goroutine 栈查起。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep16.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 16 讲</span><span class="dur">0:57</span></div>
+      <h2>context 与并发模式</h2>
+      <p>取消沿树向下传播，cancel 一定要调用；并发模式的关键是收尾。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep17.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 17 讲</span><span class="dur">1:00</span></div>
+      <h2>内存分配器与栈</h2>
+      <p>小对象走缓存，大对象直接进堆；栈不够就翻倍拷贝。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep18.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 18 讲</span><span class="dur">0:58</span></div>
+      <h2>性能分析与运行时杂项</h2>
+      <p>先测量再优化；os.Exit 不执行 defer。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep19.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 19 讲</span><span class="dur">1:03</span></div>
+      <h2>标准库速查</h2>
+      <p>按问题类别记包；排序用 slices；定时器的行为以 Go 1.23 为界。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep20.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 20 讲</span><span class="dur">1:26</span></div>
+      <h2>JSON：标签、omitempty 与数字</h2>
+      <p>omitempty 只认零值；大整数用 string 选项或 UseNumber。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep21.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 21 讲</span><span class="dur">1:20</span></div>
+      <h2>net/http：路由、中间件与超时</h2>
+      <p>服务端要显式配超时；客户端的 Timeout 是全程兜底；关闭用 Shutdown。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep22.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 22 讲</span><span class="dur">1:14</span></div>
+      <h2>测试：表驱动、fake、竞态与模糊测试</h2>
+      <p>表驱动加子测试；接口加手写 fake；并发测试加 race。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep23.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 23 讲</span><span class="dur">1:11</span></div>
+      <h2>module 与工程</h2>
+      <p>版本用最小版本选择；tidy 不升级；internal 限制导入范围。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep24.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 24 讲</span><span class="dur">1:07</span></div>
+      <h2>日志与配置</h2>
+      <p>结构化日志用 slog；配置优先级环境变量最高；库里不 log.Fatal。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep25.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 25 讲</span><span class="dur">1:10</span></div>
+      <h2>版本新特性：语言变化</h2>
+      <p>1.22 循环变量，1.23 迭代器，1.27 泛型方法。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep26.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 26 讲</span><span class="dur">1:20</span></div>
+      <h2>版本新特性：运行时与工具链</h2>
+      <p>1.24 map，1.25 容器并行度，1.26 回收器，1.27 泄漏 profile。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep27.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 27 讲</span><span class="dur">3:00</span></div>
+      <h2>高频题速查（一）：语言基础与切片 map</h2>
+      <p>语言基础 8 题、切片与 map 6 题，快问快答。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep28.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 28 讲</span><span class="dur">2:54</span></div>
+      <h2>高频题速查（二）：接口、错误与并发</h2>
+      <p>接口与错误 5 题、并发 10 题，快问快答。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep29.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 29 讲</span><span class="dur">2:22</span></div>
+      <h2>高频题速查（三）：运行时与工程</h2>
+      <p>运行时与 GC 6 题、工程 5 题，快问快答。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep30.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 30 讲</span><span class="dur">0:59</span></div>
+      <h2>手撕代码题：数据结构</h2>
+      <p>LRU 缓存、反转单链表、二叉树层序遍历、判断回文。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep31.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 31 讲</span><span class="dur">0:52</span></div>
+      <h2>手撕代码题：并发（上）</h2>
+      <p>并发安全的单例、交替打印、合并多个有序 channel。</p>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline src="videos/ep32.mp4"></video>
+      <div class="meta"><span class="tag">Go 面试核心 · 第 32 讲</span><span class="dur">0:58</span></div>
+      <h2>手撕代码题：并发（下）</h2>
+      <p>令牌桶限流器、worker pool、生产者消费者。</p>
+    </section>
+  </div>
+  <footer>总时长约 37 分 58 秒。片头画面为 AI 生成，带「AI 生成」标识。</footer>
+</main>
+</body>
+</html>
