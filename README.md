@@ -5,11 +5,13 @@
 ## 怎么看
 
 - **本地**：双击 `go-interview-guide/go-interview-guide.html`；视频从 `go-interview-video/index.html` 进入。
-- **在 GitHub 上**：在仓库的 Settings → Pages 里把 Source 设为 `main` 分支的根目录，保存后等一两分钟，然后访问 `https://<你的用户名>.github.io/<仓库名>/go-interview-guide/go-interview-guide.html`。视频页是同一域名下的 `go-interview-video/index.html`。
+- **在线访问**：[学习入口](https://lihongcheng.github.io/go-interview-review/)、[文字版](https://lihongcheng.github.io/go-interview-review/go-interview-guide/go-interview-guide.html)、[视频版](https://lihongcheng.github.io/go-interview-review/go-interview-video/index.html)。
+- **部署**：GitHub Pages 从 `main` 分支的根目录发布；更新该分支后自动部署。
 
 ## 目录
 
 ```
+index.html                   在线学习入口
 go-interview-guide/           文字版（HTML，自带字体和脚本，可离线打开）
 go-interview-video/
   index.html                  32 集播放页
